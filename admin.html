@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel - El Buen Sazón</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:Arial,sans-serif}
+body{background:#fdf8ee;color:#1d2b1f;padding:16px;max-width:600px;margin:auto}
+h1{font-family:Georgia,serif;color:#075c2c;font-size:26px}
+h2{font-family:Georgia,serif;color:#123d22;margin:24px 0 10px}
+.sub{color:#666;font-size:14px;margin:4px 0 16px}
+.caja{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px #0002;margin:12px 0}
+label{font-weight:bold;font-size:14px;display:block;margin:14px 0 6px;line-height:1.4;position:static}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px;background:#fff;font-family:Arial;line-height:1.4}
+button{border:0;border-radius:12px;padding:13px;font-weight:bold;font-size:16px;cursor:pointer}
+.guardar{background:#087a35;color:#fff;width:100%;margin-top:16px}
+.guardar:disabled{background:#999}
+.eliminar{background:#fee2e2;color:#b91c1c;width:100%;margin-top:10px}
+.salir{background:#eee;width:100%;margin:20px 0}
+.vista{width:100%;height:190px;object-fit:cover;border-radius:12px;margin-top:10px;display:none}
+.item{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px;margin:10px 0;box-shadow:0 2px 8px #0001}
+.item img,.item video{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.item div{flex:1}.item p{color:#666;font-size:13px}
+.mini{padding:8px 10px;font-size:13px;border-radius:20px}
+.rojo{background:#fee2e2;color:#b91c1c}.gris{background:#eee}
+.verde{background:#dcfce7;color:#166534}.naranja{background:#ffedd5;color:#c2410c}
+.check{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:bold}
+.check input{width:22px;height:22px}
+#msg{margin:12px 0;font-weight:bold;word-break:break-all}
+.oculto{display:none}
+.numero{font-size:34px;font-weight:bold;color:#075c2c}
+.estado{padding:12px 16px;font-size:15px;border-radius:24px;white-space:nowrap}
+</style>
+</head>
+<body>
+<h1>🍽 Panel del Buen Sazón</h1>
+<p class="sub">Ajustes de la página: promoción, platos, habitaciones, fotos del lugar y opiniones.</p>
+<p id="msg"></p>
+
+<div id="login" class="caja">
+<label>🔐 Clave del administrador</label>
+<input id="clave" type="password" placeholder="Escribí tu clave">
+<button class="guardar" onclick="entrar()">Entrar</button>
+</div>
+<div id="panel" class="oculto">
+<p id="quien" class="sub"></p>
+<h2 style="display:none">👀 Visitas</h2>
+<div class="caja" style="display:none"><p id="visitas">0</p></div>
+<h2>💾 Respaldo</h2>
+<div class="caja">
+<p class="sub">Guardá una copia de todo: promoción, platos, habitaciones, fotos y opiniones.</p>
+<button class="guardar" onclick="descargarRespaldo()">⬇ Descargar respaldo</button>
+<label>♻️ Restaurar desde un respaldo</label>
+<input id="archivoRespaldo" type="file" accept=".json" onchange="restaurarRespaldo(this)">
+</div>
+
+<h2>🎉 Promoción</h2>
+<div class="caja">
+<label>Título de la promo</label>
+<input id="prTitulo" placeholder="Ej: ¡Hoy pescado frito en oferta!">
+<label>Texto</label>
+<textarea id="prTexto" rows="2" placeholder="Ej: Solo hoy, con tostones y ensalada"></textarea>
+<label>📸 Foto de la promo</label>
+<input id="prArchivo" type="file" accept="image/*" onchange="verFoto(this,'prVista')">
+<img id="prVista" class="vista">
+<label>🎬 Video de la promo</label>
+<input id="prArchivoVideo" type="file" accept="video/*">
+<p class="sub" id="prVideoActual"></p>
+<label class="check"><input type="checkbox" id="prActiva"> Mostrar promoción en la página</label>
+<button class="guardar" id="btnPromo" onclick="guardarPromo()">Guardar promoción</button>
+<button class="eliminar" onclick="eliminarPromo()">🗑 Eliminar promoción</button>
+</div>
+
+<h2>➕ Agregar plato</h2>
+<div class="caja">
+<label>Nombre</label><input id="pNombre" placeholder="Ej: Pescado frito">
+<label>Descripción</label><input id="pDesc" placeholder="Ej: Con tostones y ensalada">
+<label>Precio C$ (opcional)</label><input id="pPrecio" type="number" placeholder="Vacío = no se muestra">
+<label>📸 Foto del plato</label>
+<input id="pArchivo" type="file" accept="image/*" onchange="verFoto(this,'pVista')">
+<img id="pVista" class="vista">
+<label class="check"><input type="checkbox" id="pHoy"> Es el plato de hoy</label>
+<button class="guardar" onclick="agregarPlato()">Guardar plato</button>
+</div>
+<div id="listaPlatos"></div>
+
+<h2>🛏 Habitaciones</h2>
+<p class="sub">Tocá el botón para cambiar: verde = habilitada, rojo = ocupada.</p>
+<div id="listaHabitaciones"></div>
+
+<h2>📸 Conocé el lugar</h2>
+<div class="caja">
+<p class="sub">Fotos y videos de clientes y del comedor. Salen solos en la página.</p>
+<label>📸🎬 Elegir hasta 10 fotos o videos</label>
+<input id="aArchivo" type="file" accept="image/*,video/*" multiple>
+<button class="guardar" id="btnAlbum" onclick="agregarAlbum()">Guardar</button>
+</div>
+<div id="listaAlbum"></div>
+
+<h2>⭐ Opiniones recibidas</h2>
+<div id="listaOpiniones"></div>
+
+<button class="salir" onclick="firebase.auth().signOut()">Cerrar sesión</button>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey:"AIzaSyCABXKOjt_H1o_I_9glOtVt5HQTCH69gIY",
+  authDomain:"buen-zason-56f78.firebaseapp.com",
+  projectId:"buen-zason-56f78",
+  storageBucket:"buen-zason-56f78.firebasestorage.app",
+  messagingSenderId:"804575944605",
+  appId:"1:804575944605:web:adaa8c482a587b5ab19974"
+});
+const SUPABASE_URL="https://xpaifzlvoezwujfqekwo.supabase.co";
+const SUPABASE_KEY="sb_publishable_u2Fd3ZzyPomj-5p0SP2ySw_TBiekzIK";
+const BUCKET="videos";
+const db=firebase.firestore(), $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let totalPlatos=0,escuchando=false;
+let fotoPromo='',videoPromo='';
+let opiniones=[],opinionesVisibles=20;
+
+function verFoto(input,idVista){
+  const f=input.files[0];if(!f)return;
+  const img=$(idVista);img.src=URL.createObjectURL(f);img.style.display='block';
+}
+function comprimirFoto(archivo){
+  return new Promise((resolve,reject)=>{
+    const img=new Image();
+    img.onload=()=>{
+      const max=900,escala=Math.min(1,max/Math.max(img.width,img.height));
+      const canvas=document.createElement('canvas');
+      canvas.width=Math.round(img.width*escala);
+      canvas.height=Math.round(img.height*escala);
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      resolve(canvas.toDataURL('image/jpeg',0.72));
+    };
+    img.onerror=reject;img.src=URL.createObjectURL(archivo);
+  });
+}
+async function subirVideoSupabase(file){
+  const nombre=Date.now()+"-"+file.name.toLowerCase().replace(/[^a-z0-9.]+/g,"-");
+  const res=await fetch(SUPABASE_URL+"/storage/v1/object/"+BUCKET+"/"+nombre,{
+    method:"POST",
+    headers:{"apikey":SUPABASE_KEY,"Content-Type":file.type||"video/mp4"},
+    body:file
+  });
+  if(!res.ok)throw new Error(await res.text());
+  return SUPABASE_URL+"/storage/v1/object/public/"+BUCKET+"/"+nombre;
+}
+function entrar(){
+  const correo='managuan00@gmail.com',clave=$('clave').value;
+  if(!clave)return $('msg').textContent='⚠️ Escribí tu clave.';
+  $('msg').textContent='Entrando...';
+  firebase.auth().signInWithEmailAndPassword(correo,clave)
+    .catch(()=>$('msg').textContent='⚠️ Clave incorrecta.');
+}
+firebase.auth().onAuthStateChanged(async user=>{
+  if(!user){$('login').classList.remove('oculto');$('panel').classList.add('oculto');return;}
+  try{
+    const doc=await db.collection('admins').doc(user.email).get();
+    if(!doc.exists){
+      $('msg').textContent='🚫 '+user.email+' no está en la lista de admins.';
+      firebase.auth().signOut();return;
+    }
+  }catch(e){$('msg').textContent='⚠️ '+e.message;return;}
+  $('msg').textContent='';
+  $('quien').textContent='✅ Entraste como '+user.email;
+  $('login').classList.add('oculto');$('panel').classList.remove('oculto');
+  if(!escuchando){escuchando=true;escuchar();}
+});
+async function descargarRespaldo(){
+  $('msg').textContent='⏳ Preparando respaldo...';
+  try{
+    const datos={};
+    for(const col of ['platos','cuartos','album','opiniones']){
+      const s=await db.collection(col).get();
+      datos[col]=s.docs.map(d=>({id:d.id,...d.data()}));
+    }
+    const p=await db.collection('config').doc('promocion').get();
+    datos.promocion=p.exists?p.data():null;
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(datos)],{type:'application/json'}));
+    a.download='respaldo-buen-sazon.json';a.click();
+    $('msg').textContent='✅ Respaldo descargado.';
+  }catch(e){$('msg').textContent='❌ '+e.message;}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+async function restaurarRespaldo(input){
+  const f=input.files[0];if(!f)return;
+  if(!confirm('¿Restaurar el respaldo? Se agregará lo guardado en ese archivo.'))return;
+  $('msg').textContent='⏳ Restaurando...';
+  try{
+    const datos=JSON.parse(await f.text());
+    for(const col of ['platos','cuartos','album','opiniones']){
+      for(const item of (datos[col]||[])){
+        const {id,...resto}=item;
+        await db.collection(col).doc(id).set(resto);
+      }
+    }
+    if(datos.promocion)await db.collection('config').doc('promocion').set(datos.promocion);
+    $('msg').textContent='✅ Respaldo restaurado.';
+  }catch(e){$('msg').textContent='❌ '+e.message;}
+  input.value='';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+async function guardarPromo(){
+  const btn=$('btnPromo');btn.disabled=true;
+  try{
+    if($('prArchivoVideo').files[0]){
+      $('msg').textContent='⏳ Subiendo video... no cerrés esta página.';
+      videoPromo=await subirVideoSupabase($('prArchivoVideo').files[0]);
+    }
+    $('msg').textContent='Guardando promoción...';
+    if($('prArchivo').files[0])fotoPromo=await comprimirFoto($('prArchivo').files[0]);
+    await db.collection('config').doc('promocion').set({
+      titulo:$('prTitulo').value.trim(),
+      texto:$('prTexto').value.trim(),
+      foto:fotoPromo,
+      video:videoPromo,
+      activa:$('prActiva').checked
+    });
+    $('prVideoActual').textContent=videoPromo?'🎬 Video guardado ✔':'';
+    $('msg').textContent='✅ Promoción guardada. Ya sale en la página.';
+  }catch(e){$('msg').textContent='❌ '+e.message;}
+  btn.disabled=false;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+async function eliminarPromo(){
+  if(!confirm('¿Eliminar la promoción para poner una nueva?'))return;
+  await db.collection('config').doc('promocion').delete();
+  $('prTitulo').value=$('prTexto').value='';
+  $('prArchivo').value=$('prArchivoVideo').value='';
+  $('prVista').style.display='none';$('prActiva').checked=false;
+  $('prVideoActual').textContent='';
+  fotoPromo='';videoPromo='';
+  $('msg').textContent='🗑 Promoción eliminada. Ya podés poner una nueva.';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+async function agregarAlbum(){
+  const fs=[...$('aArchivo').files].slice(0,10);
+  if(!fs.length)return $('msg').textContent='⚠️ Primero elegí una foto o un video.';
+  const btn=$('btnAlbum');btn.disabled=true;
+  try{
+    for(let i=0;i<fs.length;i++){
+      const f=fs[i];
+      $('msg').textContent='⏳ Subiendo '+(i+1)+' de '+fs.length+'... no cerrés esta página.';
+      let tipo,url;
+      if(f.type.startsWith('video/')){
+        tipo='video';url=await subirVideoSupabase(f);
+      }else{
+        tipo='foto';url=await comprimirFoto(f);
+      }
+      await db.collection('album').add({tipo:tipo,url:url,fecha:Date.now()-i});
+    }
+    $('aArchivo').value='';
+    $('msg').textContent='✅ Se guardaron '+fs.length+'. Ya salen en Conocé el lugar.';
+  }catch(e){$('msg').textContent='❌ '+e.message;}
+  btn.disabled=false;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function pintarOpiniones(){
+  const visibles=opiniones.slice(0,opinionesVisibles);
+  let html=visibles.map(o=>{
+    return `<div class="item"><div><b>${esc(o.nombre)}</b> ${'⭐'.repeat(o.estrellas||0)}
+    <p>${esc(o.gusto)} · ${esc(o.comentario)}</p></div>
+    <button class="mini rojo" onclick="borrar('opiniones','${o.id}')">🗑</button></div>`;
+  }).join('')||'<p class="sub">Todavía no hay opiniones.</p>';
+  if(opiniones.length>opinionesVisibles){
+    html+=`<button class="guardar" onclick="masOpiniones()">Ver más (${opiniones.length-opinionesVisibles} restantes)</button>`;
+  }
+  $('listaOpiniones').innerHTML=html;
+}
+function masOpiniones(){opinionesVisibles+=20;pintarOpiniones();}
+function escuchar(){
+  db.collection('config').doc('visitas').onSnapshot(d=>{
+    $('visitas').textContent=d.exists?(d.data().total||0):0;
+  });
+  db.collection('config').doc('promocion').get().then(doc=>{
+    if(!doc.exists)return;
+    const p=doc.data();
+    $('prTitulo').value=p.titulo||'';$('prTexto').value=p.texto||'';
+    $('prActiva').checked=!!p.activa;
+    fotoPromo=p.foto||'';videoPromo=p.video||'';
+    $('prVideoActual').textContent=videoPromo?'🎬 Ya hay un video guardado. Elegí otro solo si lo querés cambiar.':'';
+    if(p.foto){$('prVista').src=p.foto;$('prVista').style.display='block';}
+  });
+  db.collection('platos').orderBy('orden').onSnapshot(snap=>{
+    totalPlatos=snap.size;
+    $('listaPlatos').innerHTML=snap.docs.map(d=>{
+      const p=d.data();
+      return `<div class="item"><img src="${esc(p.foto)}">
+      <div><b>${esc(p.nombre)}</b><p>${p.precio?'C$'+esc(p.precio)+' · ':''}${p.hoy?'⭐ Hoy':''} ${p.activo===false?'· Oculto':''}</p></div>
+      <button class="mini naranja" onclick="alternar('${d.id}','hoy',${!!p.hoy})">⭐</button>
+      <button class="mini gris" onclick="alternar('${d.id}','activo',${p.activo!==false})">${p.activo===false?'Mostrar':'Ocultar'}</button>
+      <button class="mini rojo" onclick="borrar('platos','${d.id}')">🗑</button></div>`;
+    }).join('')||'<p class="sub">Todavía no hay platos guardados.</p>';
+  });
+  db.collection('cuartos').orderBy('orden').onSnapshot(snap=>{
+    $('listaHabitaciones').innerHTML=snap.docs.map(d=>{
+      const c=d.data(),libre=c.estado==='libre';
+      return `<div class="item"><img src="${esc(c.foto)}">
+      <div><b>${esc(c.nombre)}</b><p>$${esc(c.precio)} / día</p></div>
+      <button class="estado ${libre?'verde':'rojo'}" onclick="db.collection('cuartos').doc('${d.id}').update({estado:'${libre?'ocupada':'libre'}'})">${libre?'🟢 Habilitada':'🔴 Ocupada'}</button></div>`;
+    }).join('')||'<p class="sub">Todavía no hay habitaciones guardadas.</p>';
+  });
+  db.collection('album').orderBy('fecha','desc').onSnapshot(snap=>{
+    $('listaAlbum').innerHTML=snap.docs.map(d=>{
+      const a=d.data();
+      const media=a.tipo==='video'
+        ?`<video src="${esc(a.url)}" muted playsinline></video>`
+        :`<img src="${esc(a.url)}">`;
+      return `<div class="item">${media}
+      <div><b>${a.tipo==='video'?'🎬 Video':'📸 Foto'}</b><p>En Conocé el lugar</p></div>
+      <button class="mini rojo" onclick="borrar('album','${d.id}')">🗑</button></div>`;
+    }).join('')||'<p class="sub">Todavía no hay fotos ni videos del lugar.</p>';
+  });
+  db.collection('opiniones').orderBy('fecha','desc').onSnapshot(snap=>{
+    opiniones=snap.docs.map(d=>({id:d.id,...d.data()}));
+    pintarOpiniones();
+  });
+}
+async function agregarPlato(){
+  if(!$('pNombre').value.trim())return $('msg').textContent='⚠️ Falta el nombre del plato.';
+  if(!$('pArchivo').files[0])return $('msg').textContent='⚠️ Elegí la foto del plato.';
+  $('msg').textContent='Guardando...';
+  const foto=await comprimirFoto($('pArchivo').files[0]);
+  await db.collection('platos').add({
+    nombre:$('pNombre').value.trim(),descripcion:$('pDesc').value.trim(),
+    precio:Number($('pPrecio').value)||0,foto:foto,
+    hoy:$('pHoy').checked,activo:true,orden:totalPlatos+1
+  });
+  $('pNombre').value=$('pDesc').value=$('pPrecio').value='';
+  $('pArchivo').value='';$('pVista').style.display='none';$('pHoy').checked=false;
+  $('msg').textContent='✅ Plato guardado. Ya sale en la página.';
+}
+function alternar(id,campo,valor){db.collection('platos').doc(id).update({[campo]:!valor});}
+function borrar(col,id){if(confirm('¿Seguro que lo querés borrar?'))db.collection(col).doc(id).delete();}
+</script>
+</body>
+  </html>

@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buen Zason</title>
+<style>
+  html{scroll-behavior:auto!important}
+body *{animation:none!important;transition:none!important}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f7efe0;color:#173d2a;padding-bottom:78px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;position:sticky;top:0;background:#f7efe0;border-bottom:1px solid #ddd0b8;z-index:5}
+.logo{font-family:Georgia,serif;font-size:26px;line-height:1}
+.logo small{display:block;font-family:Arial;font-size:9px;letter-spacing:4px;margin-top:4px}
+.btn{background:#173d2a;color:#f7efe0;padding:13px 18px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block}
+.btn2{border:1px solid #173d2a;color:#173d2a;padding:13px 18px;border-radius:8px;text-decoration:none;display:inline-block}
+.hero{padding:34px 22px;max-width:900px;margin:auto}
+.kicker{letter-spacing:3px;font-size:12px;color:#6b7a6e}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:52px;line-height:1.05;margin:16px 0}
+h1 i{font-style:italic}
+.hero p{font-size:19px;line-height:1.5;color:#435248}
+.botones{display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin:26px 0}
+.arco{width:100%;height:420px;object-fit:cover;border-radius:999px 999px 18px 18px;margin-top:10px}
+section{padding:34px 22px;max-width:900px;margin:auto}
+h2{font-family:Georgia,serif;font-weight:normal;font-size:40px;margin:10px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.card{background:#fffaf0;border:1px solid #e3d5ba;border-radius:18px;overflow:hidden}
+.card img{width:100%;height:150px;object-fit:cover;display:block}
+.card div{padding:12px;font-family:Georgia,serif;font-size:18px}
+.barra{position:fixed;bottom:58px;left:0;right:0;background:#f7efe0;border-top:1px solid #ddd0b8;display:flex;justify-content:space-around;align-items:center;padding:10px}
+.barra a{color:#173d2a;text-decoration:none;font-weight:bold}
+.barra .btn{padding:13px 24px}
+</style>
+</head>
+<body>
+<div class="top">
+<div class="logo">BUEN ZASON<small>COMIDA Y HOSPEDAJE</small></div>
+<a class="btn" href="#comida">Ver comida ↗</a>
+</div>
+
+<div class="hero">
+<div class="kicker">COMIDA CASERA · DESCANSO</div>
+<h1>Vení, que aquí<br><i>se come rico.</i></h1>
+<p>Platos con buen zason, bebidas bien frías y un lugar tranquilo para descansar. Entrá, mirá y antojate.</p>
+<div class="botones">
+<a class="btn" href="#comida">Ver la comida ↗</a>
+<a class="btn2" href="#habitaciones">Ver habitaciones</a>
+</div>
+<img class="arco" src="comida1.jpg">
+</div>
+
+<div class="barra">
+<a href="#comida">🍽️ Comida</a>
+<a class="btn" href="#habitaciones">Habitaciones</a>
+<a href="#bebidas">🥤 Bebidas</a>
+</div>
+<section id="comida">
+<div class="kicker">NUESTRA COCINA</div>
+<h2>¿Qué se te<br><i>antoja hoy?</i></h2>
+<div class="grid">
+<div class="card"><img src="comida1.jpg"><div>Plato de la casa</div></div>
+<div class="card"><img src="comida2.jpg"><div>Comida casera</div></div>
+<div class="card"><img src="comida3.jpg"><div>Recién hecho</div></div>
+<div class="card"><img src="comida4.jpg"><div>Con buen zason</div></div>
+<div class="card"><img src="comida5.jpg"><div>Para compartir</div></div>
+<div class="card"><img src="comida6.jpg"><div>De la cocina</div></div>
+<div class="card"><img src="comida7.jpg"><div>Especialidad</div></div>
+<div class="card"><img src="hamburguesa.jpg"><div>Hamburguesa</div></div>
+<div class="card"><img src="nachos.jpg"><div>Nachos</div></div>
+<div class="card"><img src="papas.jpg"><div>Papas</div></div>
+</div>
+</section>
+<section id="habitaciones">
+<div class="kicker">PARA DESCANSAR</div>
+<h2>Quedate<br><i>sin prisa.</i></h2>
+<div class="grid">
+<div class="card">
+<img src="cuarto1.jpg" style="height:auto;object-fit:contain">
+<div>Habitación 1<br><b>$25 por día</b><br><span id="estado1">🟢 Habilitado</span></div>
+</div>
+<div class="card">
+<img src="cuarto2.jpg" style="height:auto;object-fit:contain">
+<div>Habitación 2<br><b>$25 por día</b><br><span id="estado2">🟢 Habilitado</span></div>
+</div>
+</div>
+<div style="background:#173d2a;color:#f7efe0;border-radius:18px;padding:20px;margin-top:18px">
+<div style="font-family:Georgia,serif;font-size:26px">Para reservar</div>
+<p style="margin-top:10px;line-height:1.5">Se paga el <b>50% anticipado ($12.50)</b> para apartar tu habitación. La otra parte se cancela una vez que estés en el punto.</p>
+</div>
+</section>
+<section id="bebidas">
+<div class="kicker">BIEN FRÍAS</div>
+<h2>Algo para<br><i>refrescarte.</i></h2>
+<div class="grid">
+<div class="card"><img src="Retornable.jpg"><div>Retornable</div></div>
+<div class="card"><img src="gaseosa1.jpg"><div>Gaseosa</div></div>
+<div class="card"><img src="gaseosa2.jpg"><div>Gaseosa</div></div>
+<div class="card"><img src="gaseosa12.jpg"><div>Gaseosas</div></div>
+<div class="card"><img src="jugo.jpg"><div>Jugo</div></div>
+<div class="card"><img src="fresco.jpg"><div>Fresco</div></div>
+</div>
+</section>
+<section id="promo">
+<div class="kicker">ESPECIAL PARA VOS</div>
+<h2>Promociones<br><i>de hoy.</i></h2>
+<div id="listaPromo"><p>Pronto habrá promos nuevas.</p></div>
+</section>
+
+<section id="album">
+<div class="kicker">RECUERDOS</div>
+<h2>Momentos en<br><i>Buen Zason.</i></h2>
+<div id="listaAlbum"></div>
+</section>
+
+<section id="opiniones">
+<div class="kicker">LO QUE DICEN</div>
+<h2>Clientes<br><i>contentos.</i></h2>
+<div id="listaOpiniones"></div>
+  <div style="background:#fffaf0;border:1px solid #e3d5ba;border-radius:18px;padding:20px;margin-top:20px">
+<div style="font-family:Georgia,serif;font-size:26px">Dejá tu opinión</div>
+<div id="estrellas" style="font-size:36px;margin:12px 0">☆☆☆☆☆</div>
+<input id="opNombre" placeholder="Tu nombre" style="width:100%;padding:13px;border:1px solid #ddd0b8;border-radius:10px;margin-bottom:10px">
+<textarea id="opTexto" placeholder="¿Qué te pareció?" style="width:100%;padding:13px;border:1px solid #ddd0b8;border-radius:10px;height:90px"></textarea>
+<button id="opEnviar" class="btn" style="border:0;width:100%;margin-top:12px">Enviar opinión</button>
+</div>
+<script>
+var miEstrella=5;
+function pintarEstrellas(){var s='';for(var i=1;i<=5;i++)s+=(i<=miEstrella?'★':'☆');document.getElementById('estrellas').textContent=s;}
+document.getElementById('estrellas').onclick=function(e){var r=this.getBoundingClientRect();miEstrella=Math.ceil((e.clientX-r.left)/r.width*5);pintarEstrellas();};
+pintarEstrellas();
+  var est=document.getElementById('estrellas');
+function moverEstrella(e){var r=est.getBoundingClientRect();var x=e.touches[0].clientX;miEstrella=Math.max(1,Math.min(5,Math.ceil((x-r.left)/r.width*5)));pintarEstrellas();}
+est.addEventListener('touchstart',moverEstrella);
+est.addEventListener('touchmove',function(e){e.preventDefault();moverEstrella(e);});
+</script>
+</section>
+
+<footer style="background:#173d2a;color:#f7efe0;text-align:center;padding:28px 20px">
+<div style="font-family:Georgia,serif;font-size:28px">BUEN ZASON</div>
+<p style="margin-top:8px">Comida casera y hospedaje</p>
+</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyCABXK0jt_H1o_I_9glOtVt5HQTCH69gIY",authDomain:"buen-zason-56f78.firebaseapp.com",projectId:"buen-zason-56f78",storageBucket:"buen-zason-56f78.firebasestorage.app",messagingSenderId:"804575944605",appId:"1:804575944605:web:adaa8c482a587b5ab19974"});
+var db=firebase.firestore();
+  db.collection('cuartos').onSnapshot(function(s){s.forEach(function(d){var c=d.data();var n=String(c.nombre||c.titulo||d.id);var el=document.getElementById(n.indexOf('2')>=0?'estado2':'estado1');if(el)el.textContent=c.estado=='libre'?'🟢 Habilitado':'🔴 Ocupada';});});
+function esc(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+db.collection('platos').orderBy('orden').onSnapshot(function(s){
+ var lista=s.docs.map(function(d){return d.data()}).filter(function(p){return p.activo!==false});
+ if(!lista.length)return;
+ var el=document.getElementById('platos'); if(!el)return;
+ el.innerHTML=lista.map(function(p){
+  return '<div class="card"><div class="foto"><img src="'+esc(p.foto)+'"></div><div class="info"><h3>'+esc(p.nombre)+(p.hoy?' <span class="hoy">⭐ Plato de hoy</span>':'')+'</h3><p>'+esc(p.descripcion)+'</p>'+(p.precio?'<div class="precio">C$'+esc(p.precio)+'</div>':'')+'</div></div>';
+ }).join('');
+});
+db.collection('config').doc('promocion').onSnapshot(function(doc){
+ if(!doc.exists)return; var p=doc.data(); if(!p.activa)return;
+ var media='';
+ var yt=(p.video||'').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{6,})/);
+ if(yt)media='<iframe style="width:100%;aspect-ratio:16/9;border:0" src="https://www.youtube.com/embed/'+yt[1]+'" allowfullscreen></iframe>';
+ else if(p.video)media='<video style="width:100%" controls playsinline src="'+esc(p.video)+'"></video>';
+ else if(p.foto)media='<img style="width:100%;display:block" src="'+esc(p.foto)+'">';
+ var d=document.createElement('div');
+ d.style.cssText='position:fixed;inset:0;background:#000a;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px';
+ d.innerHTML='<div style="background:#fff;border-radius:18px;overflow:hidden;max-width:420px;width:100%;text-align:center;position:relative"><button onclick="this.parentNode.parentNode.remove()" style="position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:#000a;color:#fff;font-size:18px;z-index:2">×</button>'+media+'<div style="padding:14px"><h3 style="color:#075c2c;margin:0 0 6px">🎉 '+esc(p.titulo)+'</h3><p style="margin:0;color:#444">'+esc(p.texto)+'</p></div></div>';
+ document.body.appendChild(d);
+});
+  </script>
+  <script>
+(function(){
+ var cal=5;
+ document.querySelectorAll('*').forEach(function(el){
+  if(el.children.length===0 && el.textContent.trim()==='★'){
+   el.style.cursor='pointer';
+   el.onclick=function(){
+    var estrellas=[].slice.call(el.parentNode.querySelectorAll('*')).filter(function(x){return x.children.length===0&&x.textContent.trim()==='★'});
+    cal=estrellas.indexOf(el)+1;
+    estrellas.forEach(function(x,i){x.style.color=i<cal?'#f5a623':'#ccc'});
+   };
+  }
+ });
+ var btn=[].slice.call(document.querySelectorAll('button,a')).filter(function(b){return /enviar opini/i.test(b.textContent)})[0];
+ if(!btn)return;
+ var caja=document.createElement('div'); caja.style.cssText='max-width:700px;margin:16px auto;padding:0 16px';
+ btn.parentNode.appendChild(caja);
+ db.collection('opiniones').onSnapshot(function(s){
+  var lista=s.docs.map(function(d){return d.data()}).filter(function(o){return o.true});
+  lista.sort(function(a,b){return (b.fecha&&b.fecha.seconds||0)-(a.fecha&&a.fecha.seconds||0)});
+  caja.innerHTML=lista.slice(0,20).map(function(o){
+   return '<div style="background:#fff;border-radius:14px;padding:12px 14px;margin:10px 0;box-shadow:0 2px 8px #0001;text-align:left"><b style="color:#075c2c">'+esc(o.nombre)+'</b> <span style="color:#f5a623">'+'★'.repeat(o.estrellas||5)+'</span><small style="color:#999">'+(o.fecha?new Date(o.fecha).toLocaleDateString('es-NI',{day:'numeric',month:'short',year:'numeric'}):'')+'</small><p style=margin:6px 0 0;color:#444">'+esc(o.comentario)+'</p></div>';
+  }).join('');
+ });
+ btn.onclick=function(e){
+  e.preventDefault();
+  var sec=btn; while(sec && !sec.querySelector('textarea')) sec=sec.parentNode;
+  var nombre=sec?sec.querySelector('input'):null;
+  var texto=sec?sec.querySelector('textarea'):null;
+  if(!texto||!texto.value.trim()){alert('Escribí tu opinión 😊');return;}
+  btn.disabled=true; btn.textContent='Enviando...';
+  db.collection('opiniones').add({
+   nombre:(nombre&&nombre.value.trim())||'Cliente',
+   comentario:texto.value.trim(),
+   estrellas:cal,
+gusto:'',
+fecha:Date.now()
+  }).then(function(){
+   alert('¡Gracias! Tu opinión fue enviada y aparecerá cuando la aprobemos 😊');
+   texto.value=''; if(nombre)nombre.value='';
+   btn.disabled=false; btn.textContent='Enviar opinión';
+  }).catch(function(e){alert('Error: '+e.message);;btn.disabled=false;btn.textContent='Enviar opinión';});
+ };
+})();
+  </script>
+  <script>
+(function(){
+ var sec=document.getElementById('opiniones'); if(!sec)return;
+ var caja=document.createElement('div');
+ caja.style.cssText='max-width:700px;margin:0 auto 30px;padding:0 16px';
+ sec.parentNode.insertBefore(caja,sec.nextSibling);
+ db.collection('opiniones').onSnapshot(function(s){
+  var lista=s.docs.map(function(d){return d.data()});
+  lista.sort(function(a,b){return (b.fecha||0)-(a.fecha||0)});
+  caja.innerHTML='<h3 style="text-align:center;color:#075c2c">💬 Opiniones de clientes</h3>'+lista.slice(0,20).map(function(o){
+   var f=o.fecha?new Date(o.fecha).toLocaleDateString('es-NI',{day:'numeric',month:'short',year:'numeric'}):'';
+   return '<div style="background:#fff;border-radius:14px;padding:12px 14px;margin:10px 0;box-shadow:0 2px 8px #0001"><b style="color:#075c2c">'+esc(o.nombre)+'</b> <span style="color:#f5a623">'+'★'.repeat(o.estrellas||5)+'</span> <small style="color:#999">'+f+'</small><p style="margin:6px 0 0;color:#444">'+esc(o.comentario)+'</p></div>';
+  }).join('');
+ },function(e){caja.innerHTML='<p style="text-align:center;color:red">Error opiniones: '+e.message+'</p>'});
+})();
+  </script>
+  <script>
+(function(){
+ function ocultar(){
+  document.querySelectorAll('h3').forEach(function(h){
+   if(/Opiniones de clientes/.test(h.textContent)) h.parentNode.style.display='none';
+  });
+ }
+ ocultar(); setInterval(ocultar,1000);
+ var sec=document.getElementById('opiniones'); if(!sec)return;
+ var btn=document.createElement('button');
+ btn.textContent='💬 Ver opiniones de clientes';
+ btn.style.cssText='display:block;margin:0 auto 30px;background:#075c2c;color:#fff;border:0;border-radius:30px;padding:13px 26px;font-size:16px;font-weight:bold;cursor:pointer';
+ sec.parentNode.insertBefore(btn,sec.nextSibling);
+ var modal=document.createElement('div');
+ modal.style.cssText='position:fixed;inset:0;background:#000a;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px';
+ modal.innerHTML='<div style="background:#f7f3ea;border-radius:18px;max-width:560px;width:100%;max-height:85vh;display:flex;flex-direction:column;overflow:hidden"><div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#075c2c;color:#fff"><b>💬 Opiniones de clientes</b><button id="cerrarOp" style="background:none;border:0;color:#fff;font-size:24px;cursor:pointer">×</button></div><div id="listaOpModal" style="overflow-y:auto;padding:6px 16px 16px"></div></div>';
+ document.body.appendChild(modal);
+ modal.querySelector('#cerrarOp').onclick=function(){modal.style.display='none'};
+ modal.onclick=function(e){if(e.target===modal)modal.style.display='none'};
+ btn.onclick=function(){modal.style.display='flex'};
+ db.collection('opiniones').onSnapshot(function(s){
+  var lista=s.docs.map(function(d){return d.data()});
+  lista.sort(function(a,b){return (b.fecha||0)-(a.fecha||0)});
+  btn.textContent='💬 Ver opiniones de clientes ('+lista.length+')';
+  modal.querySelector('#listaOpModal').innerHTML=lista.map(function(o){
+   var f=o.fecha?new Date(o.fecha).toLocaleDateString('es-NI',{day:'numeric',month:'short',year:'numeric'}):'';
+   return '<div style="background:#fff;border-radius:14px;padding:12px 14px;margin:10px 0;box-shadow:0 2px 8px #0001"><b style="color:#075c2c">'+esc(o.nombre)+'</b> <span style="color:#f5a623">'+'★'.repeat(o.estrellas||5)+'</span> <small style="color:#999">'+f+'</small>'+(o.gusto?'<div style="color:#888;font-size:13px">Le gustó: '+esc(o.gusto)+'</div>':'')+'<p style="margin:6px 0 0;color:#444">'+esc(o.comentario)+'</p></div>';
+  }).join('')||'<p style="text-align:center;color:#777">Todavía no hay opiniones</p>';
+ });
+})();
+  </script>
+  <script>
+(function(){
+ var el=document.getElementById('listaAlbum'); if(!el)return;
+ db.collection('album').onSnapshot(function(s){
+  var lista=s.docs.map(function(d){return d.data()});
+  lista.sort(function(a,b){return (b.fecha||0)-(a.fecha||0)});
+  if(!lista.length){el.innerHTML='<p style="text-align:center;color:#777">Pronto habrá fotos 📸</p>';return;}
+  el.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:12px';
+  el.innerHTML=lista.map(function(p,i){
+   var foto=p.foto||p.url||p.imagen||'';
+   var video=p.video||'';
+   var yt=video.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{6,})/);
+   var media='';
+   if(yt)media='<img src="https://img.youtube.com/vi/'+yt[1]+'/hqdefault.jpg" style="width:100%;height:150px;object-fit:cover;display:block"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:42px;color:#fff;text-shadow:0 2px 8px #000">▶</div>';
+   else if(video)media='<video src="'+esc(video)+'" style="width:100%;height:150px;object-fit:cover;display:block" muted playsinline></video><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:42px;color:#fff;text-shadow:0 2px 8px #000">▶</div>';
+   else media='<img src="'+esc(foto)+'" style="width:100%;height:150px;object-fit:cover;display:block">';
+   return '<div data-album="'+i+'" style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px #0002;cursor:pointer"><div style="position:relative">'+media+'</div>'+((p.titulo||p.nombre)?'<div style="padding:10px 12px;font-weight:bold;color:#075c2c">'+esc(p.titulo||p.nombre)+'</div>':'')+((p.descripcion||p.texto)?'<div style="padding:0 12px 12px;color:#555;font-size:14px">'+esc(p.descripcion||p.texto)+'</div>':'')+'</div>';
+  }).join('');
+  el.querySelectorAll('[data-album]').forEach(function(card){
+   card.onclick=function(){
+    var p=lista[+card.getAttribute('data-album')];
+    var foto=p.foto||p.url||p.imagen||''; var video=p.video||'';
+    var yt=video.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{6,})/);
+    var media=yt?'<iframe style="width:100%;aspect-ratio:16/9;border:0" src="https://www.youtube.com/embed/'+yt[1]+'?autoplay=1" allowfullscreen allow="autoplay"></iframe>':video?'<video style="width:100%;max-height:70vh" controls autoplay playsinline src="'+esc(video)+'"></video>':'<img style="width:100%;max-height:75vh;object-fit:contain;display:block" src="'+esc(foto)+'">';
+    var m=document.createElement('div');
+    m.style.cssText='position:fixed;inset:0;background:#000d;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+    m.innerHTML='<div style="background:#fff;border-radius:18px;overflow:hidden;max-width:560px;width:100%;position:relative"><button style="position:absolute;top:8px;right:8px;width:38px;height:38px;border:0;border-radius:50%;background:#000a;color:#fff;font-size:20px;z-index:2">×</button>'+media+((p.titulo||p.nombre)?'<div style="padding:12px 16px;font-weight:bold;color:#075c2c">'+esc(p.titulo||p.nombre)+'</div>':'')+'</div>';
+    m.onclick=function(){m.remove()};
+    document.body.appendChild(m);
+   };
+  });
+ },function(e){el.innerHTML='<p style="color:red;text-align:center">Error álbum: '+e.message+'</p>'});
+})();
+  </script>
+  <script>
+(function(){
+ var el=document.getElementById('listaAlbum'); if(!el)return;
+ var btn=document.createElement('button');
+ btn.textContent='📸 Ver álbum';
+ btn.style.cssText='display:block;margin:6px auto 10px;background:#075c2c;color:#fff;border:0;border-radius:30px;padding:13px 30px;font-size:16px;font-weight:bold;cursor:pointer';
+ el.parentNode.insertBefore(btn,el);
+ var modal=document.createElement('div');
+ modal.style.cssText='position:fixed;inset:0;background:#000a;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px';
+ modal.innerHTML='<div style="background:#f7f3ea;border-radius:18px;max-width:560px;width:100%;max-height:85vh;display:flex;flex-direction:column;overflow:hidden"><div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#075c2c;color:#fff"><b>📸 Momentos en Buen Zason</b><button id="cerrarAlbum" style="background:none;border:0;color:#fff;font-size:24px;cursor:pointer">×</button></div><div id="cuerpoAlbum" style="overflow-y:auto;padding:16px"></div></div>';
+ document.body.appendChild(modal);
+ modal.querySelector('#cuerpoAlbum').appendChild(el);
+modal.querySelector('#cerrarAlbum').onclick=function(){modal.querySelectorAll('video').forEach(function(v){v.pause()});modal.style.display='none'};
+modal.onclick=function(e){if(e.target===modal){modal.querySelectorAll('video').forEach(function(v){v.pause()});modal.style.display='none'}};
+  btn.onclick=function(){modal.style.display='flex'};
+ db.collection('album').onSnapshot(function(s){btn.textContent='📸 Ver álbum ('+s.size+')'});
+})();
+  </script>
+  <script>
+(function(){
+ var el=document.getElementById('listaPromo'); if(!el)return;
+ db.collection('config').doc('promocion').onSnapshot(function(doc){
+  if(!doc.exists||!doc.data().activa){el.innerHTML='<p style="color:#777">Pronto habrá promos nuevas.</p>';return;}
+  var p=doc.data();
+  var yt=(p.video||'').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{6,})/);
+  var media=yt?'<img src="https://img.youtube.com/vi/'+yt[1]+'/hqdefault.jpg" style="width:100%;display:block">':p.video?'<video src="'+esc(p.video)+'" style="width:100%;display:block" muted playsinline></video>':p.foto?'<img src="'+esc(p.foto)+'" style="width:100%;display:block">':'';
+  el.innerHTML='<div id="promoCard" style="background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 3px 14px #0002;cursor:pointer;max-width:520px"><div style="position:relative">'+media+(p.video?'<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:52px;color:#fff;text-shadow:0 2px 10px #000">▶</div>':'')+'</div><div style="padding:16px"><h3 style="margin:0 0 6px;color:#075c2c">🎉 '+esc(p.titulo)+'</h3><p style="margin:0;color:#555">'+esc(p.texto)+'</p></div></div>';
+  var card=document.getElementById('promoCard');
+  if(card)card.onclick=function(){
+   var grande=yt?'<iframe style="width:100%;aspect-ratio:16/9;border:0" src="https://www.youtube.com/embed/'+yt[1]+'?autoplay=1" allowfullscreen allow="autoplay"></iframe>':p.video?'<video style="width:100%;max-height:70vh" controls autoplay playsinline src="'+esc(p.video)+'"></video>':'<img style="width:100%;display:block" src="'+esc(p.foto)+'">';
+   var m=document.createElement('div');
+   m.style.cssText='position:fixed;inset:0;background:#000d;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+   m.innerHTML='<div style="background:#fff;border-radius:18px;overflow:hidden;max-width:560px;width:100%;position:relative"><button style="position:absolute;top:8px;right:8px;width:38px;height:38px;border:0;border-radius:50%;background:#000a;color:#fff;font-size:20px;z-index:2">×</button>'+grande+'<div style="padding:14px 16px"><h3 style="margin:0 0 6px;color:#075c2c">🎉 '+esc(p.titulo)+'</h3><p style="margin:0;color:#555">'+esc(p.texto)+'</p></div></div>';
+   m.onclick=function(){m.remove()};
+   document.body.appendChild(m);
+  };
+ });
+})();
+  </script>
+  <script>
+setTimeout(function(){
+ db.collection('config').doc('promocion').get().then(function(doc){
+  var el=document.getElementById('listaPromo');
+  el.innerHTML='<pre style="white-space:pre-wrap;background:#fff;padding:12px;border-radius:12px;font-size:12px">'+esc(JSON.stringify(doc.exists?doc.data():'NO EXISTE',null,2).slice(0,800))+'</pre>';
+ }).catch(function(e){alert('Error promo: '+e.message)});
+},1500);
+  </script>
+  <script>
+setTimeout(function(){
+ var el=document.getElementById('listaPromo'); if(!el)return;
+ db.collection('config').doc('promocion').onSnapshot(function(doc){
+  if(!doc.exists||!doc.data().titulo){el.innerHTML='<p style="color:#777">Pronto habrá promos nuevas.</p>';return;}
+  var p=doc.data();
+  var yt=(p.video||'').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{6,})/);
+  var media=yt?'<img src="https://img.youtube.com/vi/'+yt[1]+'/hqdefault.jpg" style="width:100%;display:block">':p.video?'<video src="'+esc(p.video)+'" style="width:100%;display:block" muted playsinline></video>':p.foto?'<img src="'+esc(p.foto)+'" style="width:100%;display:block">':'';
+  el.innerHTML='<div id="promoCard2" style="background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 3px 14px #0002;cursor:pointer;max-width:520px"><div style="position:relative">'+media+(p.video?'<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:52px;color:#fff;text-shadow:0 2px 10px #000">▶</div>':'')+'</div><div style="padding:16px"><h3 style="margin:0 0 6px;color:#075c2c">🎉 '+esc(p.titulo)+'</h3><p style="margin:0;color:#555">'+esc(p.texto)+'</p></div></div>';
+  document.getElementById('promoCard2').onclick=function(){
+   var grande=yt?'<iframe style="width:100%;aspect-ratio:16/9;border:0" src="https://www.youtube.com/embed/'+yt[1]+'?autoplay=1" allowfullscreen allow="autoplay"></iframe>':p.video?'<video style="width:100%;max-height:70vh" controls autoplay playsinline src="'+esc(p.video)+'"></video>':'<img style="width:100%;display:block" src="'+esc(p.foto)+'">';
+   var m=document.createElement('div');
+   m.style.cssText='position:fixed;inset:0;background:#000d;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+   m.innerHTML='<div style="background:#fff;border-radius:18px;overflow:hidden;max-width:560px;width:100%;position:relative"><button style="position:absolute;top:8px;right:8px;width:38px;height:38px;border:0;border-radius:50%;background:#000a;color:#fff;font-size:20px;z-index:2">×</button>'+grande+'<div style="padding:14px 16px"><h3 style="margin:0 0 6px;color:#075c2c">🎉 '+esc(p.titulo)+'</h3><p style="margin:0;color:#555">'+esc(p.texto)+'</p></div></div>';
+   m.onclick=function(){m.remove()};
+   document.body.appendChild(m);
+  };
+ });
+},2000);
+  </script>
+  <script>
+setTimeout(function(){
+ var lista=[];
+ document.querySelectorAll('button,a').forEach(function(b){
+  var r=b.getBoundingClientRect();
+  if(r.bottom>innerHeight-90&&r.width>40)lista.push('['+b.textContent.trim()+'] clase='+b.className+' id='+b.id);
+ });
+ alert(lista.join('\n'));
+},1000);
+  </script>
+  <script>
+window.alert=function(){};
+document.querySelectorAll('button,a').forEach(function(b){
+ if(b.textContent.trim()==='Habitaciones'){
+  b.textContent='🛏️ Habitaciones';
+  b.style.color='#fff';
+  b.style.fontSize='15px';
+  b.style.fontWeight='bold';
+ }
+});
+  </script>
+  <script>
+(function(){
+ var btn=document.createElement('button');
+ btn.textContent='💬';
+ btn.style.cssText='position:fixed;right:16px;bottom:92px;width:60px;height:60px;border:0;border-radius:50%;background:#25d366;color:#fff;font-size:30px;box-shadow:0 4px 16px #0005;z-index:9998;cursor:pointer';
+ document.body.appendChild(btn);
+ btn.onclick=function(){
+  db.collection('config').doc('datos').get().then(function(doc){
+   var d=doc.exists?doc.data():{};
+   var nums=[];
+   Object.keys(d).forEach(function(k){
+    var v=String(d[k]||'').replace(/\D/g,'');
+    if(v.length>=8&&v.length<=13&&nums.indexOf(v)<0)nums.push(v);
+   });
+   var m=document.createElement('div');
+   m.style.cssText='position:fixed;inset:0;background:#000a;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+   var opciones=nums.length?nums.map(function(n){
+    var wa=n.length===8?'505'+n:n;
+    var bonito=n.length===8?n.slice(0,4)+'-'+n.slice(4):n;
+    return '<div style="background:#f7f3ea;border-radius:16px;padding:14px;margin:10px 0"><div style="font-size:20px;font-weight:bold;color:#075c2c;text-align:center">📞 '+bonito+'</div><div style="display:flex;gap:8px;margin-top:10px"><a href="https://wa.me/'+wa+'?text='+encodeURIComponent('Hola, quiero información de Buen Zason 😊')+'" target="_blank" style="flex:1;text-align:center;background:#25d366;color:#fff;text-decoration:none;padding:11px;border-radius:25px;font-weight:bold">💬 WhatsApp</a><a href="tel:+'+wa+'" style="flex:1;text-align:center;background:#075c2c;color:#fff;text-decoration:none;padding:11px;border-radius:25px;font-weight:bold">📞 Llamar</a></div></div>';
+   }).join(''):'<p style="text-align:center;color:#777">No encontré números guardados.</p>';
+   m.innerHTML='<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:20px;position:relative"><button id="cerrarWa" style="position:absolute;top:8px;right:12px;background:none;border:0;font-size:26px;cursor:pointer">×</button><h3 style="margin:0;text-align:center;color:#075c2c">🌶️ ¡Contacte al mejor sazón!</h3><p style="text-align:center;color:#555">Escogé a qué número querés llamar o escribir 👇</p>'+opciones+'</div>';
+   m.querySelector('#cerrarWa').onclick=function(){m.remove()};
+   m.onclick=function(e){if(e.target===m)m.remove()};
+   document.body.appendChild(m);
+  });
+ };
+})();
+  </script>
+  <script>
+(function(){
+ document.querySelectorAll('button').forEach(function(b){
+  if(b.textContent.trim()==='💬'&&b.style.position==='fixed')b.remove();
+ });
+ var numeros=['83962576','58213510'];
+ var btn=document.createElement('button');
+ btn.textContent='💬';
+ btn.style.cssText='position:fixed;right:16px;bottom:92px;width:60px;height:60px;border:0;border-radius:50%;background:#25d366;color:#fff;font-size:30px;box-shadow:0 4px 16px #0005;z-index:9998;cursor:pointer';
+ document.body.appendChild(btn);
+ btn.onclick=function(){
+  var m=document.createElement('div');
+  m.style.cssText='position:fixed;inset:0;background:#000a;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+  m.innerHTML='<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:20px;position:relative"><button id="cerrarWa2" style="position:absolute;top:8px;right:12px;background:none;border:0;font-size:26px;cursor:pointer">×</button><h3 style="margin:0;text-align:center;color:#075c2c">🌶️ ¡Contacte al mejor sazón!</h3><p style="text-align:center;color:#555">Escogé a qué número querés llamar o escribir 👇</p>'+numeros.map(function(n){
+   return '<div style="background:#f7f3ea;border-radius:16px;padding:14px;margin:10px 0"><div style="font-size:20px;font-weight:bold;color:#075c2c;text-align:center">📞 '+n.slice(0,4)+'-'+n.slice(4)+'</div><div style="display:flex;gap:8px;margin-top:10px"><a href="https://wa.me/505'+n+'?text='+encodeURIComponent('Hola, quiero información de Buen Zason 😊')+'" target="_blank" style="flex:1;text-align:center;background:#25d366;color:#fff;text-decoration:none;padding:11px;border-radius:25px;font-weight:bold">💬 WhatsApp</a><a href="tel:+505'+n+'" style="flex:1;text-align:center;background:#075c2c;color:#fff;text-decoration:none;padding:11px;border-radius:25px;font-weight:bold">📞 Llamar</a></div></div>';
+  }).join('')+'</div>';
+  m.querySelector('#cerrarWa2').onclick=function(){m.remove()};
+  m.onclick=function(e){if(e.target===m)m.remove()};
+  document.body.appendChild(m);
+ };
+})();
+  </script>
+  <script>
+(function(){
+ var btn=null;
+ document.querySelectorAll('button').forEach(function(b){
+  if(b.textContent.trim()==='💬'&&b.style.position==='fixed')btn=b;
+ });
+ if(!btn)return;
+ btn.style.touchAction='none';
+ btn.style.cursor='grab';
+ var arrastrando=false,movido=false,dx=0,dy=0;
+ btn.addEventListener('pointerdown',function(e){
+  arrastrando=true;movido=false;
+  var r=btn.getBoundingClientRect();
+  dx=e.clientX-r.left;dy=e.clientY-r.top;
+  btn.setPointerCapture(e.pointerId);
+ });
+ btn.addEventListener('pointermove',function(e){
+  if(!arrastrando)return;
+  var x=e.clientX-dx,y=e.clientY-dy;
+  if(Math.abs(x-btn.getBoundingClientRect().left)>4||Math.abs(y-btn.getBoundingClientRect().top)>4)movido=true;
+  x=Math.max(4,Math.min(innerWidth-64,x));
+  y=Math.max(4,Math.min(innerHeight-64,y));
+  btn.style.left=x+'px';btn.style.top=y+'px';
+  btn.style.right='auto';btn.style.bottom='auto';
+ });
+ btn.addEventListener('pointerup',function(){arrastrando=false});
+ btn.addEventListener('click',function(e){
+  if(movido){e.stopImmediatePropagation();e.preventDefault();movido=false;}
+ },true);
+})();
+  </script>
+  <script>
+setTimeout(function(){
+ var boton=null;
+ document.querySelectorAll('button,a').forEach(function(b){
+  if(b.textContent.indexOf('Ver menú')>=0)boton=b;
+ });
+ if(!boton)return;
+ var caja=document.createElement('div');
+ caja.style.cssText='margin:22px auto 6px;max-width:520px;border-radius:22px;overflow:hidden;box-shadow:0 6px 22px #0003;position:relative;background:#fff';
+ caja.innerHTML='<img id="fotoPortada" style="width:100%;height:280px;object-fit:cover;display:block;transition:opacity .6s"><div id="nombrePortada" style="position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,#000c);color:#fff;padding:34px 16px 12px;font-weight:bold;font-size:19px"></div>';
+ boton.parentNode.parentNode.insertBefore(caja,boton.parentNode.nextSibling);
+ var fotos=[];
+ document.querySelectorAll('img').forEach(function(img){
+  var src=img.src||'';
+  if(!src||src.indexOf('youtube')>=0)return;
+  if(caja.contains(img))return;
+  var r=img.getBoundingClientRect();
+  if(r.top<innerHeight&&window.scrollY===0&&r.top>0&&img.closest('#listaPromo'))return;
+  var nombre=img.alt||'';
+  if(!nombre&&img.parentNode)nombre=(img.parentNode.textContent||'').trim().split('\n')[0].slice(0,42);
+  if(!fotos.some(function(f){return f.src===src}))fotos.push({src:src,nombre:nombre});
+ });
+ fotos=fotos.filter(function(f){return f.src.indexOf('data:')!==0});
+ if(!fotos.length){caja.remove();return;}
+ fotos.sort(function(){return Math.random()-.5});
+ var i=0,img=document.getElementById('fotoPortada'),nom=document.getElementById('nombrePortada');
+ function mostrar(){
+  img.style.opacity=0;
+  setTimeout(function(){
+   img.src=fotos[i].src;
+   nom.textContent='🍽️ '+fotos[i].nombre;
+   img.onload=function(){img.style.opacity=1};
+   i=(i+1)%fotos.length;
+  },350);
+ }
+ mostrar();
+ setInterval(mostrar,4000);
+},2500);
+  </script>
+  <script>
+(function(){
+ var viejo=document.getElementById('fotoPortada');
+ if(viejo&&viejo.parentNode)viejo.parentNode.remove();
+ var boton=null;
+ document.querySelectorAll('button,a').forEach(function(b){
+  if(b.textContent.indexOf('Ver menú')>=0)boton=b;
+ });
+ if(!boton)return;
+ var caja=document.createElement('div');
+ caja.style.cssText='margin:22px auto 6px;max-width:520px;border-radius:22px;overflow:hidden;box-shadow:0 6px 22px #0003;position:relative;background:#fff;clear:both';
+ caja.innerHTML='<img id="fotoPortada2" style="width:100%;height:280px;object-fit:cover;display:block;transition:opacity .6s"><div id="nombrePortada2" style="position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,#000c);color:#fff;padding:34px 16px 12px;font-weight:bold;font-size:19px;text-align:left"></div>';
+ boton.parentNode.insertBefore(caja,boton.nextSibling);
+ db.collection('platos').orderBy('orden').onSnapshot(function(s){
+  var fotos=s.docs.map(function(d){return d.data()}).filter(function(p){return p.foto||p.url||p.imagen});
+  if(!fotos.length){caja.style.display='none';return;}
+  caja.style.display='block';
+  fotos.sort(function(){return Math.random()-.5});
+  var i=0,img=document.getElementById('fotoPortada2'),nom=document.getElementById('nombrePortada2');
+  function mostrar(){
+   var p=fotos[i%fotos.length];i++;
+   img.style.opacity=0;
+   setTimeout(function(){
+    img.src=p.foto||p.url||p.imagen;
+    nom.textContent='🍽️ '+(p.nombre||p.titulo||'');
+    img.onload=function(){img.style.opacity=1};
+   },300);
+  }
+  mostrar();
+  clearInterval(window._rotarPortada);
+  window._rotarPortada=setInterval(mostrar,4000);
+ },function(e){caja.innerHTML='<p style="padding:14px;color:red">Error platos: '+e.message+'</p>'});
+})();
+  </script>
+  <script>
+(function(){
+ var boton=null;
+ document.querySelectorAll('button,a').forEach(function(b){
+  if(b.textContent.indexOf('Ver habitaciones')>=0)boton=b;
+ });
+ if(!boton)return;
+ var caja=document.createElement('div');
+ caja.style.cssText='margin:22px auto 6px;max-width:520px;border-radius:22px;overflow:hidden;box-shadow:0 6px 22px #0003;position:relative;background:#fff;clear:both';
+ caja.innerHTML='<img id="fotoPortada3" style="width:100%;height:280px;object-fit:cover;display:block;transition:opacity .6s"><div id="nombrePortada3" style="position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,#000c);color:#fff;padding:34px 16px 12px;font-weight:bold;font-size:19px;text-align:left"></div>';
+ boton.parentNode.insertBefore(caja,boton.nextSibling);
+ db.collection('platos').orderBy('orden').onSnapshot(function(s){
+  var fotos=s.docs.map(function(d){return d.data()}).filter(function(p){return p.foto||p.url||p.imagen});
+  if(!fotos.length){caja.innerHTML='<p style="padding:14px;color:#777">Sin fotos de platos</p>';return;}
+  fotos.sort(function(){return Math.random()-.5});
+  var i=0,img=document.getElementById('fotoPortada3'),nom=document.getElementById('nombrePortada3');
+  function mostrar(){
+   var p=fotos[i%fotos.length];i++;
+   img.style.opacity=0;
+   setTimeout(function(){
+    img.src=p.foto||p.url||p.imagen;
+    nom.textContent='🍽️ '+(p.nombre||p.titulo||'');
+    img.onload=function(){img.style.opacity=1};
+   },300);
+  }
+  mostrar();
+  clearInterval(window._rotarPortada3);
+  window._rotarPortada3=setInterval(mostrar,4000);
+ },function(e){caja.innerHTML='<p style="padding:14px;color:red">Error platos: '+e.message+'</p>'});
+})();
+  </script>
+  <script>
+(function(){
+ var viejo=document.getElementById('fotoPortada3');
+ if(viejo&&viejo.parentNode)viejo.parentNode.remove();
+ var titulo=null;
+ document.querySelectorAll('h1,h2').forEach(function(h){
+  if(h.textContent.indexOf('Vení')>=0)titulo=h;
+ });
+ if(!titulo)return;
+ var hero=titulo.closest('section')||titulo.parentNode;
+ hero.style.position='relative';
+ hero.style.overflow='hidden';
+ var fondo=document.createElement('div');
+ fondo.style.cssText='position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1s;z-index:0';
+ var velo=document.createElement('div');
+ velo.style.cssText='position:absolute;inset:0;background:rgba(247,243,234,.82);z-index:1';
+ hero.insertBefore(velo,hero.firstChild);
+ hero.insertBefore(fondo,hero.firstChild);
+ Array.prototype.forEach.call(hero.children,function(h){
+  if(h!==fondo&&h!==velo){h.style.position='relative';h.style.zIndex=2;}
+ });
+ db.collection('platos').get().then(function(s){
+  var fotos=[];
+  s.docs.forEach(function(d){
+   var p=d.data();
+   Object.keys(p).forEach(function(k){
+    var v=String(p[k]||'');
+    if(v.indexOf('http')===0&&fotos.indexOf(v)<0)fotos.push(v);
+   });
+  });
+  if(!fotos.length){
+   var claves=s.docs.length?Object.keys(s.docs[0].data()).join(', '):'sin platos';
+   fondo.style.opacity=1;
+   fondo.innerHTML='<p style="padding:10px;color:red;background:#fff">Campos plato: '+claves+'</p>';
+   return;
+  }
+  fotos.sort(function(){return Math.random()-.5});
+  var i=0;
+  function mostrar(){
+   fondo.style.opacity=0;
+   setTimeout(function(){
+    fondo.style.backgroundImage='url("'+fotos[i%fotos.length]+'")';
+    fondo.style.opacity=1;
+    i++;
+   },500);
+  }
+  mostrar();
+  clearInterval(window._fondoPortada);
+  window._fondoPortada=setInterval(mostrar,4000);
+ });
+})();
+   </script>
+   <script>
+setTimeout(function(){
+ document.querySelectorAll('p').forEach(function(p){
+  if(p.textContent.indexOf('Campos plato')>=0)p.remove();
+ });
+ var titulo=null;
+ document.querySelectorAll('h1,h2').forEach(function(h){
+  if(h.textContent.indexOf('Vení')>=0)titulo=h;
+ });
+ if(!titulo)return;
+ var hero=titulo.closest('section')||titulo.parentNode;
+ hero.style.position='relative';hero.style.overflow='hidden';
+ var fondo=document.createElement('div');
+ fondo.style.cssText='position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1s;z-index:0';
+ var velo=document.createElement('div');
+ velo.style.cssText='position:absolute;inset:0;background:rgba(247,243,234,.80);z-index:1';
+ hero.insertBefore(velo,hero.firstChild);
+ hero.insertBefore(fondo,hero.firstChild);
+ Array.prototype.forEach.call(hero.children,function(h){
+  if(h!==fondo&&h!==velo){h.style.position='relative';h.style.zIndex=2;}
+ });
+ var fotos=[];
+ document.querySelectorAll('img').forEach(function(img){
+  var src=img.src||'';
+  if(src.indexOf('http')!==0||src.indexOf('youtube')>=0)return;
+  if(img.closest('#listaAlbum')||img.closest('#listaPromo'))return;
+  if(hero.contains(img))return;
+  var sec=img.closest('section');
+  if(sec&&/habitacion/i.test(sec.textContent.slice(0,200)))return;
+  if(fotos.indexOf(src)<0)fotos.push(src);
+ });
+ if(!fotos.length){
+  fondo.innerHTML='<p style="padding:10px;color:red;background:#fff">No encontré fotos de platos en la página</p>';
+  fondo.style.opacity=1;return;
+ }
+ fotos.sort(function(){return Math.random()-.5});
+ var i=0;
+ function mostrar(){
+  fondo.style.opacity=0;
+  setTimeout(function(){
+   fondo.style.backgroundImage='url("'+fotos[i%fotos.length]+'")';
+   fondo.style.opacity=1;i++;
+  },500);
+ }
+ mostrar();
+ clearInterval(window._fondoPortada2);
+ window._fondoPortada2=setInterval(mostrar,4000);
+},2000);
+   </script>
+   <script>
+setTimeout(function(){
+ clearInterval(window._fondoPortada);
+ clearInterval(window._fondoPortada2);
+ var titulo=null;
+ document.querySelectorAll('h1,h2').forEach(function(h){
+  if(h.textContent.indexOf('Vení')>=0)titulo=h;
+ });
+ if(!titulo)return;
+ var hero=titulo.closest('section')||titulo.parentNode;
+ hero.querySelectorAll('div').forEach(function(d){
+  if(d.style.position==='absolute'&&d.style.inset==='0px')d.remove();
+ });
+ var grande=null,area=0;
+ hero.querySelectorAll('img').forEach(function(img){
+  var r=img.getBoundingClientRect();
+  if(r.width*r.height>area){area=r.width*r.height;grande=img;}
+ });
+ if(!grande)return;
+ var fotos=[];
+ document.querySelectorAll('img').forEach(function(img){
+  var src=img.src||'';
+  if(src.indexOf('http')!==0||src.indexOf('youtube')>=0)return;
+  if(img===grande||hero.contains(img))return;
+  if(img.closest('#listaAlbum')||img.closest('#listaPromo'))return;
+  var sec=img.closest('section');
+  if(sec&&/habitacion/i.test(sec.textContent.slice(0,200)))return;
+  if(fotos.indexOf(src)<0)fotos.push(src);
+ });
+ if(!fotos.length)return;
+ fotos.sort(function(){return Math.random()-.5});
+ grande.style.transition='opacity .6s';
+ var i=0;
+ function mostrar(){
+  grande.style.opacity=0;
+  setTimeout(function(){
+   grande.src=fotos[i%fotos.length];i++;
+   grande.onload=function(){grande.style.opacity=1};
+  },350);
+ }
+ mostrar();
+ clearInterval(window._arcoPortada);
+ window._arcoPortada=setInterval(mostrar,4000);
+},2200);
+   </script>
+  <script>
+(function(){
+ var boton=null;
+ document.querySelectorAll('button,a').forEach(function(b){
+  if(b.textContent.indexOf('Ver habitaciones')>=0)boton=b;
+ });
+ if(!boton)return;
+ var badge=document.createElement('div');
+ badge.style.cssText='margin:16px auto 4px;max-width:420px;text-align:center;padding:11px 16px;border-radius:30px;font-weight:bold;font-size:16px;box-shadow:0 2px 10px #0002';
+ boton.parentNode.insertBefore(badge,boton.nextSibling);
+ function actualizar(){
+  var ahora=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Managua'}));
+  var minutos=ahora.getHours()*60+ahora.getMinutes();
+  var abre=7*60+30,cierra=22*60+30;
+  if(minutos>=abre&&minutos<cierra){
+   badge.textContent='🟢 Abierto ahora · cierra 10:30 pm';
+   badge.style.background='#e6f6ec';badge.style.color='#075c2c';
+  }else{
+   badge.textContent='🔴 Cerrado ahora · abre 7:30 am';
+   badge.style.background='#fdecec';badge.style.color='#9b1c1c';
+  }
+ }
+ actualizar();
+ setInterval(actualizar,60000);
+})();
+  </script>
+  <script>
+(function(){
+ var titulo=null;
+ document.querySelectorAll('h1,h2,h3').forEach(function(h){
+  if(/habitaciones/i.test(h.textContent))titulo=h;
+ });
+ if(!titulo)return;
+ var btn=document.createElement('button');
+ btn.textContent='🛏️ Reservar habitación';
+ btn.style.cssText='display:block;margin:14px auto;background:#075c2c;color:#fff;border:0;border-radius:30px;padding:13px 30px;font-size:16px;font-weight:bold;cursor:pointer';
+ titulo.parentNode.insertBefore(btn,titulo.nextSibling);
+ btn.onclick=function(){
+  var m=document.createElement('div');
+  m.style.cssText='position:fixed;inset:0;background:#000a;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+  var estilo='width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0 12px;font-size:16px;box-sizing:border-box';
+  m.innerHTML='<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:20px;position:relative;max-height:90vh;overflow-y:auto"><button id="cerrarReserva" style="position:absolute;top:8px;right:12px;background:none;border:0;font-size:26px;cursor:pointer">×</button><h3 style="margin:0 0 4px;color:#075c2c">🛏️ Reservar habitación</h3><p style="color:#555;margin:0 0 14px">Llená esto y te lo mandamos por WhatsApp 👇</p><label>Tu nombre</label><input id="resNombre" style="'+estilo+'" placeholder="Ej: Juan Pérez"><label>Fecha de entrada</label><input id="resEntrada" type="date" style="'+estilo+'"><label>Fecha de salida</label><input id="resSalida" type="date" style="'+estilo+'"><label>¿Cuántas personas?</label><input id="resPersonas" type="number" min="1" value="2" style="'+estilo+'"><button id="enviarReserva" style="width:100%;background:#25d366;color:#fff;border:0;border-radius:30px;padding:14px;font-size:17px;font-weight:bold;cursor:pointer">💬 Enviar por WhatsApp</button></div>';
+  document.body.appendChild(m);
+  m.querySelector('#cerrarReserva').onclick=function(){m.remove()};
+  m.onclick=function(e){if(e.target===m)m.remove()};
+  m.querySelector('#enviarReserva').onclick=function(){
+   var nombre=m.querySelector('#resNombre').value.trim();
+   var entrada=m.querySelector('#resEntrada').value;
+   var salida=m.querySelector('#resSalida').value;
+   var personas=m.querySelector('#resPersonas').value;
+   if(!nombre||!entrada||!salida){alert('Llená nombre y fechas 😊');return;}
+   var texto='Hola Buen Zason 😊 Quiero reservar una habitación.\n\nNombre: '+nombre+'\nEntrada: '+entrada+'\nSalida: '+salida+'\nPersonas: '+personas;
+   window.open('https://wa.me/50583962576?text='+encodeURIComponent(texto),'_blank');
+  };
+ };
+})();
+  </script>
+  <script>
+setTimeout(function(){
+ document.querySelectorAll('button').forEach(function(b){
+  if(b.textContent.indexOf('Reservar habitación')>=0)b.remove();
+ });
+ document.querySelectorAll('*').forEach(function(el){
+if(txt.length>20||  for(var i=0;i<5&&tarjeta.parentNode;i++){
+   tarjeta=tarjeta.parentNode;
+   if(/Habitación \d/.test(tarjeta.textContent)&&tarjeta.querySelector('img'))break;
+  }
+if(!tarjeta)return;var b=tarjeta.querySelector('.btnReservaCuarto');if(b){b.textContent=el.textContent.indexOf('Ocupada')>=0?'📅 Reservar para otra fecha':'🛏️ Reservar esta';return;}  var cuarto=(tarjeta.textContent.match(/Habitación \d+/)||['Habitación'])[0];
+  var precio=(tarjeta.textContent.match(/\$\d+ por día/)||[''])[0];
+  var btn=document.createElement('button');
+  btn.className='btnReservaCuarto';
+btn.textContent=el.textContent.indexOf('Ocupada')>=0?'📅 Reservar para otra fecha':'🛏️ Reservar esta';0btn.style.cssText='display:block;margin:12px 0 4px;background:#075c2c;color:#fff;border:0;border-radius:30px;padding:12px 26px;font-size:16px;font-weight:bold;cursor:pointer';
+  el.parentNode.insertBefore(btn,el.nextSibling);
+  btn.onclick=function(){
+   var m=document.createElement('div');
+   m.style.cssText='position:fixed;inset:0;background:#000a;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+   var estilo='width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0 12px;font-size:16px;box-sizing:border-box';
+   m.innerHTML='<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:20px;position:relative;max-height:90vh;overflow-y:auto"><button id="cerrarReserva" style="position:absolute;top:8px;right:12px;background:none;border:0;font-size:26px;cursor:pointer">×</button><h3 style="margin:0 0 4px;color:#075c2c">🛏️ '+cuarto+'</h3><p style="color:#555;margin:0 0 14px">'+precio+' · Llená esto 👇</p><label>Tu nombre</label><input id="resNombre" style="'+estilo+'" placeholder="Ej: Juan Pérez"><label>Fecha de entrada</label><input id="resEntrada" type="date" style="'+estilo+'"><label>Fecha de salida</label><input id="resSalida" type="date" style="'+estilo+'"><label>¿Cuántas personas?</label><input id="resPersonas" type="number" min="1" value="2" style="'+estilo+'"><button id="enviarReserva" style="width:100%;background:#25d366;color:#fff;border:0;border-radius:30px;padding:14px;font-size:17px;font-weight:bold;cursor:pointer">💬 Enviar por WhatsApp</button></div>';
+   document.body.appendChild(m);
+   m.querySelector('#cerrarReserva').onclick=function(){m.remove()};
+   m.onclick=function(e){if(e.target===m)m.remove()};
+   m.querySelector('#enviarReserva').onclick=function(){
+    var nombre=m.querySelector('#resNombre').value.trim();
+    var entrada=m.querySelector('#resEntrada').value;
+    var salida=m.querySelector('#resSalida').value;
+    var personas=m.querySelector('#resPersonas').value;
+    if(!nombre||!entrada||!salida){alert('Llená nombre y fechas 😊');return;}
+    var texto='Hola Buen Zason 😊 Quiero reservar la '+cuarto+' ('+precio+').\n\nNombre: '+nombre+'\nEntrada: '+entrada+'\nSalida: '+salida+'\nPersonas: '+personas;
+    window.open('https://wa.me/50583962576?text='+encodeURIComponent(texto),'_blank');
+   };
+  };
+ });
+},600);
+  </script>
+  <style>
+@keyframes subirReserva{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+.ventanaBonita{animation:subirReserva .35s ease;border-radius:26px!important;overflow:hidden;box-shadow:0 20px 50px #0006}
+.ventanaBonita h3{background:linear-gradient(135deg,#075c2c,#0a8a44);color:#fff!important;margin:-20px -20px 14px!important;padding:22px 20px 16px;font-size:24px}
+.ventanaBonita label{font-weight:bold;color:#075c2c;font-size:14px}
+.ventanaBonita input{border:2px solid #e3efe7!important;background:#f7fbf8;border-radius:14px!important;outline:none}
+.ventanaBonita input:focus{border-color:#0a8a44!important;background:#fff}
+.ventanaBonita #enviarReserva{background:linear-gradient(135deg,#25d366,#128c7e)!important;box-shadow:0 8px 20px #25d36666;padding:16px!important}
+.ventanaBonita #cerrarReserva{color:#fff;z-index:2}
+</style>
+<script>
+new MutationObserver(function(){
+ var nombre=document.querySelector('#resNombre');
+ if(!nombre)return;
+ var ventana=nombre.closest('div');
+ if(ventana&&!ventana.classList.contains('ventanaBonita')){
+  ventana.classList.add('ventanaBonita');
+  var titulo=ventana.querySelector('h3');
+  if(titulo&&titulo.textContent.indexOf('✨')<0)titulo.textContent='✨ '+titulo.textContent;
+ }
+}).observe(document.body,{childList:true,subtree:true});
+</script>
+  <script>
+(function(){
+ function ponerBotones(){
+  document.querySelectorAll('*').forEach(function(el){
+   if(el.textContent.trim().length>20)return;
+var t=el.textContent;if(t.indexOf('Habilitado')<0&&t.indexOf('Ocupada')<0)return;
+var contenedor=el.parentNode;
+if(!contenedor)return;var b=contenedor.querySelector('.btnReservaCuarto');if(b){b.textContent=el.textContent.indexOf('Ocupada')>=0?'📅 Reservar para otra fecha':'🛏️ Reservar esta';return;}
+   var tarjeta=el;
+   for(var i=0;i<6&&tarjeta.parentNode;i++){
+    tarjeta=tarjeta.parentNode;
+    if(/Habitación \d/.test(tarjeta.textContent))break;
+   }
+   var cuarto=((tarjeta?tarjeta.textContent:'').match(/Habitación \d+/)||['Habitación'])[0];
+   var precio=((tarjeta?tarjeta.textContent:'').match(/\$\d+ por día/)||[''])[0];
+   var btn=document.createElement('button');
+   btn.className='btnReservaCuarto';
+btn.textContent=el.textContent.indexOf('Ocupada')>=0?'📅 Reservar para otra fecha':'🛏️ Reservar esta';   btn.style.cssText='display:block;margin:12px 0 4px;background:#075c2c;color:#fff;border:0;border-radius:30px;padding:12px 26px;font-size:16px;font-weight:bold;cursor:pointer';
+   contenedor.insertBefore(btn,el.nextSibling);
+   btn.onclick=function(){
+    var m=document.createElement('div');
+    m.style.cssText='position:fixed;inset:0;background:#000a;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+    var estilo='width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0 12px;font-size:16px;box-sizing:border-box';
+    m.innerHTML='<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:20px;position:relative;max-height:90vh;overflow-y:auto"><button id="cerrarReserva" style="position:absolute;top:8px;right:12px;background:none;border:0;font-size:26px;cursor:pointer">×</button><h3 style="margin:0 0 4px;color:#075c2c">🛏️ '+cuarto+'</h3><p style="color:#555;margin:0 0 14px">'+precio+' · Llená esto 👇</p><label>Tu nombre</label><input id="resNombre" style="'+estilo+'" placeholder="Ej: Juan Pérez"><label>Fecha de entrada</label><input id="resEntrada" type="date" style="'+estilo+'"><label>Fecha de salida</label><input id="resSalida" type="date" style="'+estilo+'"><label>¿Cuántas personas?</label><input id="resPersonas" type="number" min="1" value="2" style="'+estilo+'"><button id="enviarReserva" style="width:100%;background:#25d366;color:#fff;border:0;border-radius:30px;padding:14px;font-size:17px;font-weight:bold;cursor:pointer">💬 Enviar por WhatsApp</button></div>';
+    document.body.appendChild(m);
+    m.querySelector('#cerrarReserva').onclick=function(){m.remove()};
+    m.onclick=function(e){if(e.target===m)m.remove()};
+    m.querySelector('#enviarReserva').onclick=function(){
+     var nombre=m.querySelector('#resNombre').value.trim();
+     var entrada=m.querySelector('#resEntrada').value;
+     var salida=m.querySelector('#resSalida').value;
+     var personas=m.querySelector('#resPersonas').value;
+     if(!nombre||!entrada||!salida){alert('Llená nombre y fechas 😊');return;}
+     if(salida<=entrada){alert('La salida tiene que ser después de la entrada 😊');return;}
+     var texto='Hola Buen Zason 😊 Quiero reservar la '+cuarto+' ('+precio+').\n\nNombre: '+nombre+'\nEntrada: '+entrada+'\nSalida: '+salida+'\nPersonas: '+personas+'\n\nSé que se confirma con anticipo.';
+     window.open('https://wa.me/50583962576?text='+encodeURIComponent(texto),'_blank');
+    };
+   };
+  });
+ }
+ ponerBotones();
+ setInterval(ponerBotones,1000);
+})();
+  </script>
+<script>
+document.addEventListener('click',function(e){
+ if(!e.target.classList||!e.target.classList.contains('btnReservaCuarto'))return;
+ setTimeout(function(){
+  var enviar=document.querySelector('#enviarReserva');
+  if(!enviar)return;
+  var ventana=enviar.parentNode;
+  ventana.style.borderRadius='26px';
+  ventana.style.boxShadow='0 20px 50px #0006';
+  var titulo=ventana.querySelector('h3');
+  if(titulo){
+   titulo.style.cssText='background:linear-gradient(135deg,#075c2c,#0a8a44);color:#fff;margin:-20px -20px 14px;padding:22px 20px 16px;border-radius:26px 26px 0 0;font-size:24px';
+   if(titulo.textContent.indexOf('✨')<0)titulo.textContent='✨ '+titulo.textContent;
+  }
+  ventana.querySelectorAll('label').forEach(function(l){
+   l.style.cssText='font-weight:bold;color:#075c2c;font-size:14px';
+  });
+  ventana.querySelectorAll('input').forEach(function(i){
+   i.style.border='2px solid #e3efe7';
+   i.style.background='#f7fbf8';
+   i.style.borderRadius='14px';
+  });
+  enviar.textContent='💬 Enviar al tío';
+  enviar.style.background='linear-gradient(135deg,#25d366,#128c7e)';
+  enviar.style.boxShadow='0 8px 20px #25d36666';
+  if(document.querySelector('#enviarEsposa'))return;
+  var otro=null;
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){
+   var num=(a.href.match(/wa\.me\/(\d+)/)||[])[1];
+   if(num&&num.indexOf('83962576')<0)otro=num;
+  });
+  if(!otro)return;
+  var btn=document.createElement('button');
+  btn.id='enviarEsposa';
+  btn.textContent='💬 Enviar a su esposa';
+  btn.style.cssText='width:100%;margin-top:10px;background:#fff;color:#128c7e;border:2px solid #25d366;border-radius:30px;padding:14px;font-size:17px;font-weight:bold;cursor:pointer';
+  ventana.appendChild(btn);
+  btn.onclick=function(){
+   var nombre=ventana.querySelector('#resNombre').value.trim();
+   var entrada=ventana.querySelector('#resEntrada').value;
+   var salida=ventana.querySelector('#resSalida').value;
+   var personas=ventana.querySelector('#resPersonas').value;
+   var cuarto=(titulo.textContent.match(/Habitación \d+/)||['Habitación'])[0];
+   if(!nombre||!entrada||!salida){alert('Llená nombre y fechas 😊');return;}
+   if(salida<=entrada){alert('La salida tiene que ser después de la entrada 😊');return;}
+   var texto='Hola Buen Zason 😊 Quiero reservar la '+cuarto+'.\n\nNombre: '+nombre+'\nEntrada: '+entrada+'\nSalida: '+salida+'\nPersonas: '+personas+'\n\nSé que se confirma con anticipo.';
+   window.open('https://wa.me/'+otro+'?text='+encodeURIComponent(texto),'_blank');
+  };
+ },150);
+});
+</script>
+<script>
+document.addEventListener('click',function(e){
+ if(!e.target.classList||!e.target.classList.contains('btnReservaCuarto'))return;
+ setTimeout(function(){
+  var luis=document.querySelector('#enviarReserva');
+  var nohemy=document.querySelector('#enviarEsposa');
+  if(luis)luis.textContent='💬 Enviar a Luis';
+  if(nohemy)nohemy.textContent='💬 Enviar a Nohemy';
+  if(luis)luis.scrollIntoView({block:'center'});
+ },400);
+});
+</script>
+<script>
+document.addEventListener('click',function(e){
+ if(!e.target.classList||!e.target.classList.contains('btnReservaCuarto'))return;
+ setTimeout(function(){
+  var nombres=document.querySelectorAll('#resNombre');
+  for(var i=0;i<nombres.length-1;i++){
+   var fondo=nombres[i].closest('div').parentNode;
+   if(fondo)fondo.remove();
+  }
+  var enviar=document.querySelector('#enviarReserva');
+  if(!enviar)return;
+  var ventana=enviar.parentNode;
+  var botones=[];
+  ventana.querySelectorAll('button').forEach(function(b){
+   if(b.textContent.indexOf('Enviar')>=0)botones.push(b);
+  });
+  if(botones[0])botones[0].textContent='💬 Enviar a Luis';
+  if(botones[1])botones[1].textContent='💬 Enviar a Nohemy';
+ },700);
+});
+</script>
+<script>
+document.addEventListener('click',function(e){
+ if(!e.target.classList||!e.target.classList.contains('btnReservaCuarto'))return;
+ setTimeout(function(){
+  var luis=document.querySelector('#enviarReserva');
+  if(!luis)return;
+  luis.textContent='💬 Enviar a Luis';
+  if(document.querySelector('#enviarNohemy'))return;
+  var ventana=luis.parentNode;
+  var btn=document.createElement('button');
+  btn.id='enviarNohemy';
+  btn.textContent='💬 Enviar a Nohemy';
+  btn.style.cssText='width:100%;margin-top:10px;background:#fff;color:#128c7e;border:2px solid #25d366;border-radius:30px;padding:14px;font-size:17px;font-weight:bold;cursor:pointer';
+  ventana.appendChild(btn);
+  btn.onclick=function(){
+   var nombre=ventana.querySelector('#resNombre').value.trim();
+   var entrada=ventana.querySelector('#resEntrada').value;
+   var salida=ventana.querySelector('#resSalida').value;
+   var personas=ventana.querySelector('#resPersonas').value;
+   var titulo=ventana.querySelector('h3');
+   var cuarto=((titulo?titulo.textContent:'').match(/Habitación \d+/)||['Habitación'])[0];
+   if(!nombre||!entrada||!salida){alert('Llená nombre y fechas 😊');return;}
+   if(salida<=entrada){alert('La salida tiene que ser después de la entrada 😊');return;}
+   var texto='Hola Buen Zason 😊 Quiero reservar la '+cuarto+'.\n\nNombre: '+nombre+'\nEntrada: '+entrada+'\nSalida: '+salida+'\nPersonas: '+personas+'\n\nSé que se confirma con anticipo.';
+   window.open('https://wa.me/50558213510?text='+encodeURIComponent(texto),'_blank');
+  };
+ },900);
+});
+</script>
+<script>
+(function(){
+ if(document.querySelector('#comoLlegar'))return;
+ var destino=null;
+ document.querySelectorAll('h1,h2,h3,footer').forEach(function(el){
+  if(!destino&&/contacto|ubicación|ubicacion/i.test(el.textContent))destino=el;
+ });
+ var seccion=document.createElement('section');
+ seccion.id='comoLlegar';
+ seccion.style.cssText='max-width:700px;margin:30px auto;padding:0 16px;text-align:center';
+ seccion.innerHTML='<div style="background:linear-gradient(135deg,#075c2c,#0a8a44);border-radius:26px;padding:28px 20px;color:#fff;box-shadow:0 12px 30px #075c2c44"><div style="font-size:44px">📍</div><h2 style="margin:6px 0;color:#fff">¿Cómo llegar?</h2><p style="margin:0 0 18px;opacity:.92">Tocá el botón y Google Maps te trae derechito 🚗</p><a href="https://www.google.com/maps/dir/?api=1&destination=11.494673,-85.683167" target="_blank" style="display:inline-block;background:#fff;color:#075c2c;text-decoration:none;font-weight:bold;font-size:17px;padding:14px 30px;border-radius:30px">🗺️ Abrir en Google Maps</a><div style="margin-top:18px;">👁 <span id="contadorVisitas">...</span> visitas</div></div>';
+ if(destino&&destino.parentNode)destino.parentNode.insertBefore(seccion,destino);
+ else document.body.appendChild(seccion);
+})();
+  fetch('https://countapi.mileshilliard.com/api/v1/'+(localStorage.getItem('bzVisito')?'get':'hit')+'/buenzason2026-visitas').then(r=>r.json()).then(d=>{localStorage.setItem('bzVisito','1');document.getElementById('contadorVisitas').textContent=d.value;}).catch(()=>{});
+</script>
+  <script>
+(function(){
+ if(document.querySelector('#btnCompartir'))return;
+ var btn=document.createElement('button');
+ btn.id='btnCompartir';
+ btn.textContent='📲 Compartir';
+ btn.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9998;background:#075c2c;color:#fff;border:0;border-radius:30px;padding:13px 22px;font-size:16px;font-weight:bold;box-shadow:0 8px 22px #0005;cursor:pointer';
+ document.body.appendChild(btn);
+ btn.onclick=function(){
+  var datos={title:'Buen Zason',text:'Mirá Buen Zason 😋 comida rica y habitaciones 👇',url:location.href};
+  if(navigator.share){navigator.share(datos).catch(function(){});}
+  else window.open('https://wa.me/?text='+encodeURIComponent(datos.text+' '+datos.url),'_blank');
+ };
+})();
+  </script>
+  <script>
+(function(){
+ var btn=document.querySelector('#btnCompartir');
+ if(!btn)return;
+ btn.textContent='📲';
+ btn.title='Compartir';
+ btn.style.left='14px';
+ btn.style.bottom='92px';
+ btn.style.width='54px';
+ btn.style.height='54px';
+ btn.style.padding='0';
+ btn.style.borderRadius='50%';
+ btn.style.fontSize='24px';
+})();
+  </script>
+  <script>
+(function(){
+ if(document.querySelector('#btnLlamar'))return;
+ var btn=document.createElement('a');
+ btn.id='btnLlamar';
+ btn.href='tel:+50583962576';
+ btn.textContent='📞';
+ btn.title='Llamar a Luis';
+ btn.style.cssText='position:fixed;left:14px;bottom:156px;z-index:9998;background:#fff;color:#075c2c;border:2px solid #075c2c;border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center;font-size:24px;text-decoration:none;box-shadow:0 8px 22px #0004';
+ document.body.appendChild(btn);
+})();
+  </script>
+  <script>
+(function(){
+ var referencia=null;
+ document.querySelectorAll('*').forEach(function(el){
+  if(!referencia&&!el.children.length&&el.textContent.indexOf('COMIDA CASERA')>=0)referencia=el;
+ });
+ if(!referencia)return;
+ var barra=document.createElement('div');
+ barra.style.cssText='display:flex;gap:10px;justify-content:center;padding:12px 16px 4px;flex-wrap:wrap';
+ referencia.parentNode.insertBefore(barra,referencia);
+ var compartir=document.querySelector('#btnCompartir');
+ var llamar=document.querySelector('#btnLlamar');
+ if(compartir){
+  compartir.textContent='📲 Compartir';
+  compartir.style.cssText='position:static;background:#075c2c;color:#fff;border:0;border-radius:30px;padding:10px 20px;font-size:15px;font-weight:bold;cursor:pointer;width:auto;height:auto';
+  barra.appendChild(compartir);
+ }
+ if(llamar){
+  llamar.textContent='📞 Llamar a Luis';
+  llamar.style.cssText='position:static;background:#fff;color:#075c2c;border:2px solid #075c2c;border-radius:30px;padding:9px 20px;font-size:15px;font-weight:bold;text-decoration:none;width:auto;height:auto;display:inline-block';
+  barra.appendChild(llamar);
+ }
+})();
+  </script>
+  <script>
+(function(){
+ function hacerBolita(el,icono,nombre,fondo){
+  if(!el||el.parentNode.classList.contains('bolitaWrap'))return;
+  var wrap=document.createElement('div');
+  wrap.className='bolitaWrap';
+  wrap.style.cssText='display:flex;flex-direction:column;align-items:center;gap:3px';
+  el.parentNode.insertBefore(wrap,el);
+  wrap.appendChild(el);
+  el.textContent=icono;
+  el.style.cssText='position:static;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;text-decoration:none;cursor:pointer;border:0;box-shadow:0 6px 16px #0004;background:'+fondo+';color:#fff;padding:0';
+  var etiqueta=document.createElement('span');
+  etiqueta.textContent=nombre;
+  etiqueta.style.cssText='font-size:12px;font-weight:bold;color:#075c2c';
+  wrap.appendChild(etiqueta);
+ }
+ hacerBolita(document.querySelector('#btnLlamar'),'📞','Llamar','linear-gradient(135deg,#0a8a44,#075c2c)');
+ hacerBolita(document.querySelector('#btnCompartir'),'📲','Compartir','linear-gradient(135deg,#f2a007,#d97706)');
+})();
+  </script>
+  <script>
+(function(){
+ function limpiar(){
+  document.querySelectorAll('body *').forEach(function(el){
+   if(!el.children.length && el.textContent.indexOf('Campos plato')>=0){
+    el.remove();
+   }
+  });
+ }
+ limpiar();
+ new MutationObserver(limpiar).observe(document.body,{childList:true,subtree:true});
+
+ var llamar=document.querySelector('#btnLlamar');
+ if(llamar){
+  var barra=llamar.closest('div').parentNode;
+  barra.style.paddingTop='2px';
+  barra.style.marginTop='-8px';
+  barra.style.marginBottom='-4px';
+ }
+})();
+  </script>
+  .wa{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+  <script>
+function revisarSecciones(){
+  var promo=document.getElementById('promo');
+  var lista=document.getElementById('listaPromo');
+  if(promo&&lista){
+    var texto=lista.textContent.trim();
+    promo.style.display=(!texto||texto.indexOf('Pronto habrá')>-1)?'none':'';
+  }
+  var album=document.getElementById('album');
+  var listaA=document.getElementById('listaAlbum');
+  if(album&&listaA){
+    album.style.display=listaA.children.length?'':'none';
+  }
+}
+new MutationObserver(revisarSecciones).observe(document.body,{childList:true,subtree:true});
+revisarSecciones();
+  </script>
+  </body>
+</html>
